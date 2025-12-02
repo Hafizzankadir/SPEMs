@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    /* Align to top to give space for the report area */
+    justify-content: center;
+    background-color: #0d1117;
+    /* Dark background */
+}
+
+/* Custom scrollbar for aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #161b22;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444c56;
+}
+
+.set-input {
+    /* Uses relative width for responsiveness on all screen sizes */
+    width: 45%;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #374151;
+    background-color: #1f2937;
+    color: #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Style for the Select box */
+select {
+    /* Ensures background is dark and text is bright for consistency */
+    background-color: #161b22;
+}
+
+.tab-active {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    /* Blue glow */
+    border-color: #3b82f6;
+}
+
+.control-button {
+    padding: 10px 20px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    transition: all 0.3s;
+}
+
+.control-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}

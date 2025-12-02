@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Modality Workout Generator & Tracker</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Tone.js for high-quality audio cues -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="app" class="w-full max-w-4xl p-4 md:p-8 mt-8 pb-16">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-blue-400 mb-2 tracking-tight">Full Modality Workout
+                Generator</h1>
+            <p class="text-lg text-gray-400">Select a modality to generate and track your focused single-set workout.
+            </p>
+        </header>
+
+        <!-- Modality Selection Tabs -->
+        <div
+            class="flex flex-wrap justify-center gap-4 mb-10 bg-[#1f2937] p-4 rounded-xl shadow-xl border border-gray-700">
+            <button onclick="selectWorkoutType('Strength')" id="tab-Strength"
+                class="px-5 py-2 text-lg font-semibold rounded-xl text-white bg-gray-800 border-2 border-transparent transition-all duration-200 hover:bg-gray-700">
+                💪 Strength
+            </button>
+            <button onclick="selectWorkoutType('Power')" id="tab-Power"
+                class="px-5 py-2 text-lg font-semibold rounded-xl text-white bg-gray-800 border-2 border-transparent transition-all duration-200 hover:bg-gray-700">
+                ⚡ Power
+            </button>
+            <button onclick="selectWorkoutType('Endurance')" id="tab-Endurance"
+                class="px-5 py-2 text-lg font-semibold rounded-xl text-white bg-gray-800 border-2 border-transparent transition-all duration-200 hover:bg-gray-700">
+                🏃 Endurance
+            </button>
+            <button onclick="selectWorkoutType('Mobility')" id="tab-Mobility"
+                class="px-5 py-2 text-lg font-semibold rounded-xl text-white bg-gray-800 border-2 border-transparent transition-all duration-200 hover:bg-gray-700">
+                🧘 Mobility
+            </button>
+        </div>
+
+        <!-- Timer Section - Dynamic based on Modality -->
+        <div id="workout-timer-container" class="bg-[#1f2937] p-6 rounded-2xl shadow-xl border border-gray-700 mb-10">
+            <!-- Dynamic Timer Controls and Display will be rendered here -->
+            <h2 class="text-2xl font-bold text-gray-300 mb-4 text-center">Timer Loading...</h2>
+        </div>
+
+        <!-- Workout Grid (Responsive: 1 column on mobile, 2 on tablet, 3 on desktop) -->
+        <div id="workout-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Content will be injected here -->
+        </div>
+
+        <!-- Action Buttons (Responsive: stacks on mobile, side-by-side on tablet/desktop) -->
+        <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4 mb-10">
+            <button onclick="generateWorkout()" class="
+                        px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300
+                        bg-blue-600 text-white shadow-lg shadow-blue-500/50
+                        hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-400/50
+                        focus:outline-none focus:ring-4 focus:ring-blue-500/70 active:scale-95
+                    ">
+                Generate New Workout
+            </button>
+            <button id="report-btn" onclick="generateWorkoutReport()" disabled class="
+                        px-8 py-4 text-xl font-semibold rounded-xl transition-all duration-300
+                        bg-green-700 text-white shadow-lg shadow-green-500/50
+                        hover:bg-green-600 hover:shadow-xl hover:shadow-green-400/50
+                        focus:outline-none focus:ring-4 focus:ring-green-500/70 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed
+                    ">
+                📄 Generate Copy-Paste Report
+            </button>
+        </div>
+
+        <!-- Report Area -->
+        <div id="report-area" class="mt-8 pt-6 border-t border-gray-700 hidden">
+            <h2 class="text-3xl font-bold text-gray-300 mb-4 text-center">Workout Summary</h2>
+
+            <div id="loading-spinner" class="hidden text-center">
+                <svg class="animate-spin h-8 w-8 text-blue-400 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+                </svg>
+                <p class="text-gray-400 mt-2">Condensing workout data into a single paragraph...</p>
+            </div>
+
+            <div id="report-result"
+                class="bg-[#161b22] p-6 rounded-xl text-gray-300 shadow-2xl border border-gray-700 hidden">
+                <p id="report-text" class="text-lg break-words whitespace-pre-wrap"></p>
+                <button onclick="copyToClipboard()"
+                    class="mt-4 px-4 py-2 text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+                    Copy Report to Clipboard
+                </button>
+                <span id="copy-message" class="ml-4 text-sm text-green-400 hidden">Copied!</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Main Application Script -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
