@@ -45,7 +45,7 @@ export function updateTimerDisplay() {
 
     // Update state text and color
     let stateText = '';
-    let colorClass = 'text-blue-400';
+    let colorClass = 'text-red-500';
 
     card.className = 'p-6 rounded-xl text-center transition-all duration-500 shadow-inner';
 
@@ -53,47 +53,47 @@ export function updateTimerDisplay() {
         case 'IDLE':
             stateText = 'Select Protocol to Start';
             colorClass = 'text-gray-400';
-            card.classList.add('bg-gray-800');
+            card.classList.add('bg-neutral-900');
             controlBtn.textContent = 'Start Timer';
             break;
         case 'PREP':
             stateText = 'GET READY (Prep)';
-            colorClass = 'text-yellow-400';
-            card.classList.add('bg-yellow-800/30');
+            colorClass = 'text-red-400';
+            card.classList.add('bg-red-900/20');
             controlBtn.textContent = 'Pause Timer';
             break;
         case 'WORK':
             if (currentWorkoutType === 'Mobility') {
                 stateText = 'LOWER BODY FLOW';
-                colorClass = 'text-indigo-400';
-                card.classList.add('bg-indigo-900/30');
+                colorClass = 'text-red-500';
+                card.classList.add('bg-red-900/30');
             } else if (currentWorkoutType === 'Endurance') {
                 stateText = 'TIME UNDER TENSION';
-                colorClass = 'text-green-400';
-                card.classList.add('bg-green-800/30');
+                colorClass = 'text-red-500';
+                card.classList.add('bg-red-900/30');
             } else {
                 stateText = 'WORK (Set ' + currentSet + ')';
-                colorClass = 'text-green-400';
-                card.classList.add('bg-green-800/30');
+                colorClass = 'text-red-500';
+                card.classList.add('bg-red-900/30');
             }
             controlBtn.textContent = 'Pause Timer';
             break;
         case 'REST':
             if (currentWorkoutType === 'Mobility') {
                 stateText = 'UPPER BODY FLOW';
-                colorClass = 'text-purple-400';
-                card.classList.add('bg-purple-900/30');
+                colorClass = 'text-gray-400';
+                card.classList.add('bg-neutral-800');
             } else {
                 stateText = 'REST';
-                colorClass = 'text-red-400';
-                card.classList.add('bg-red-800/30');
+                colorClass = 'text-gray-400';
+                card.classList.add('bg-neutral-800');
             }
             controlBtn.textContent = 'Pause Timer';
             break;
         case 'FINISHED':
             stateText = 'WORKOUT COMPLETE!';
-            colorClass = 'text-blue-400';
-            card.classList.add('bg-blue-800/30');
+            colorClass = 'text-red-500';
+            card.classList.add('bg-red-900/50');
             controlBtn.textContent = 'Start Over';
             break;
     }
@@ -187,7 +187,7 @@ export function selectProtocol(newWorkDuration, newRestDuration, newMaxSets = 5)
 
     // Update button styles to show selection
     document.querySelectorAll('#workout-timer-container button').forEach(btn => {
-        btn.classList.remove('bg-yellow-600', 'ring-2', 'ring-yellow-400');
+        btn.classList.remove('bg-red-700', 'ring-2', 'ring-red-500');
     });
 
     const selectedBtnId = (currentWorkoutType === 'Strength' || currentWorkoutType === 'Power')
@@ -196,7 +196,7 @@ export function selectProtocol(newWorkDuration, newRestDuration, newMaxSets = 5)
 
     const selectedBtn = document.getElementById(selectedBtnId);
     if (selectedBtn) {
-        selectedBtn.classList.add('bg-yellow-600', 'ring-2', 'ring-yellow-400');
+        selectedBtn.classList.add('bg-red-700', 'ring-2', 'ring-red-500');
     }
 
 
@@ -268,11 +268,11 @@ export function renderTimerControls() {
     if (currentWorkoutType === 'Strength') {
         html += `
             <button onclick="window.selectProtocol(300, 60, 5)" id="protocol-5"
-                    class="control-button text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors duration-200">
+                    class="control-button text-sm font-semibold text-white bg-neutral-800 hover:bg-neutral-700 border border-red-900/30 hover:border-red-500 transition-colors duration-200">
                 5 Sets (5:00 ON / 1:00 OFF)
             </button>
             <button onclick="window.selectProtocol(180, 60, 5)" id="protocol-5"
-                    class="control-button text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors duration-200">
+                    class="control-button text-sm font-semibold text-white bg-neutral-800 hover:bg-neutral-700 border border-red-900/30 hover:border-red-500 transition-colors duration-200">
                 5 Sets (3:00 ON / 1:00 OFF)
             </button>
         `;
@@ -281,7 +281,7 @@ export function renderTimerControls() {
             const sec = min * 60;
             html += `
                 <button onclick="window.selectProtocol(${sec}, 0, 1)" id="protocol-${sec}"
-                        class="control-button text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors duration-200">
+                        class="control-button text-sm font-semibold text-white bg-neutral-800 hover:bg-neutral-700 border border-red-900/30 hover:border-red-500 transition-colors duration-200">
                     ${min} Minutes Total
                 </button>
             `;
@@ -291,7 +291,7 @@ export function renderTimerControls() {
             const setTime = p.work + p.rest;
             html += `
                 <button onclick="window.selectProtocol(${p.work}, ${p.rest}, ${p.totalSets})" id="protocol-${p.totalSets}"
-                        class="control-button text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors duration-200">
+                        class="control-button text-sm font-semibold text-white bg-neutral-800 hover:bg-neutral-700 border border-red-900/30 hover:border-red-500 transition-colors duration-200">
                     ${p.totalSets} Sets (${p.work}s ON / ${p.rest}s OFF)
                 </button>
             `;
@@ -300,7 +300,7 @@ export function renderTimerControls() {
         const totalTime = (template.timerProtocol.lowerTime + template.timerProtocol.upperTime) / 60;
         html += `
             <button onclick="window.selectProtocol(${template.timerProtocol.lowerTime}, ${template.timerProtocol.upperTime}, 2)" id="protocol-${template.timerProtocol.lowerTime + template.timerProtocol.upperTime}"
-                    class="control-button text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors duration-200">
+                    class="control-button text-sm font-semibold text-white bg-neutral-800 hover:bg-neutral-700 border border-red-900/30 hover:border-red-500 transition-colors duration-200">
                 ${totalTime} Minutes Fixed Flow
             </button>
         `;
@@ -310,11 +310,11 @@ export function renderTimerControls() {
 
     // Timer Display
     html += `
-        <div id="timer-display-card" class="p-6 rounded-xl text-center transition-all duration-500 bg-gray-800 shadow-inner">
+        <div id="timer-display-card" class="p-6 rounded-xl text-center transition-all duration-500 bg-neutral-900 shadow-inner">
             <p id="state-display" class="text-2xl font-semibold text-gray-400 mb-2">
                 Select a Protocol to Start
             </p>
-            <p id="time-display" class="text-7xl md:text-8xl font-extrabold text-blue-400 mb-2">
+            <p id="time-display" class="text-7xl md:text-8xl font-extrabold text-red-500 mb-2">
                 --:--
             </p>
             <p id="set-display" class="text-xl font-medium text-gray-500">
@@ -325,7 +325,7 @@ export function renderTimerControls() {
         <!-- Control Button -->
         <div class="mt-6 flex justify-center">
             <button onclick="startStopTimer()" id="timer-control-btn" disabled
-                    class="control-button bg-gray-600 text-white">
+                    class="control-button bg-red-800 text-white hover:bg-red-700">
                 Start Timer
             </button>
         </div>

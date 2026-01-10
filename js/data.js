@@ -4,11 +4,11 @@ export const workoutTemplates = {
         categories: ['Squat', 'Hinge', 'Push', 'Pull', 'Core'],
         inputLabels: { input1: 'Weight (kg)', input2: 'Reps' },
         exercises: {
-            Squat: ['SB Goblet Squat', 'SB Shoulder Squat', 'KB Goblet Squat', 'KB Split Squat', 'KB Step Up'],
-            Hinge: ['SB Clean', 'KB Single Swing', 'KB Double Swing', 'SB DL', 'Sumo Hinge'],
-            Push: ['SB Floor Press', 'SB OHP', 'KB OHP', 'Ring Dip', 'One Arm Push Up'],
+            Squat: ['SB Goblet Squat', 'SB Shoulder Squat', 'SB Goblet Lunge', 'SB Shoulder Lunge', 'KB Goblet Squat', 'KB Shoulder Squat', 'KB Goblet Lunge', 'KB Shoulder Lunge', 'KB Split Squat', 'KB Step Up'],
+            Hinge: ['SB Clean', 'SB Hip Thrust', 'SB Hip Bridge', 'KB Single Swing', 'KB Double Swing', 'SB DL', 'KB Double DL', 'KB Single DL', 'Sumo Hinge', 'SB Single DL', 'KB Kneeling Squat'],
+            Push: ['SB Floor Press', 'SB Incline Press', 'SB OHP', 'KB OHP', 'Ring Push Up', 'Ring Dip', 'One Arm Push Up'],
             Pull: ['SB Row', 'KB Row', 'Pull Up', 'Chin Up', 'Ring Row'],
-            Core: ['KB Get Up', 'SB Get Up', 'KB WindMill', 'KB Marches', 'Roll Over']
+            Core: ['KB Get Up', 'SB Get Up', 'KB WindMill', 'KB Marches', 'Roll Over', 'SB Carry', 'KB Carry', 'KB Roll Over']
         },
         timerProtocol: { name: 'Generic Intervals (5 Sets)', work: [300, 180], rest: [60, 60] }
     },

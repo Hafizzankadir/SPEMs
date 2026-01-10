@@ -12,14 +12,14 @@ export function selectWorkoutType(type) {
     currentWorkoutType = type;
     // Highlight the selected tab
     document.querySelectorAll('.flex > button').forEach(btn => {
-        btn.classList.remove('tab-active', 'bg-blue-600', 'hover:bg-blue-500');
-        btn.classList.add('bg-gray-800', 'hover:bg-gray-700');
+        btn.classList.remove('tab-active', 'text-red-500', 'border-red-900/50', 'hover:bg-neutral-800');
+        btn.classList.add('bg-neutral-900', 'hover:bg-neutral-800');
     });
 
     const selectedBtn = document.getElementById(`tab-${type}`);
     if (selectedBtn) {
-        selectedBtn.classList.add('tab-active', 'bg-blue-600', 'hover:bg-blue-500');
-        selectedBtn.classList.remove('bg-gray-800', 'hover:bg-gray-700');
+        selectedBtn.classList.add('tab-active', 'text-red-500', 'border-red-900/50', 'hover:bg-neutral-800');
+        selectedBtn.classList.remove('bg-neutral-900', 'hover:bg-neutral-800');
     }
 
     // 1. Render new timer controls
@@ -66,7 +66,7 @@ function renderSingleSetHtml(category, set) {
                 <label class="text-xs font-semibold text-gray-400 block mb-1">Weight Option</label>
                 <select 
                     onchange="window.updateExerciseWeight('${category}', this.value)"
-                    class="w-full text-lg font-semibold text-yellow-300 bg-[#1f2937] border border-gray-600 rounded-lg p-2 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-colors cursor-pointer"
+                    class="w-full text-lg font-semibold text-red-500 bg-black border border-red-900/50 rounded-lg p-2 focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors cursor-pointer"
                 >
                     <option value="">-- Select Weight --</option>
                     ${weightOptions}
@@ -77,7 +77,7 @@ function renderSingleSetHtml(category, set) {
 
     return `
         ${extraHtml}
-        <div class="flex justify-between items-center text-sm text-gray-300 bg-gray-700/30 p-2 rounded-lg">
+        <div class="flex justify-between items-center text-sm text-gray-300 bg-neutral-800 p-2 rounded-lg">
             <input 
                 type="number" 
                 min="0" 
@@ -173,7 +173,7 @@ export function generateWorkout() {
         const isFixedExercise = availableExercises.length === 1;
         let exerciseDisplayHtml;
         if (isFixedExercise) {
-            exerciseDisplayHtml = `<p class="text-2xl font-extrabold text-blue-300 min-h-[30px] flex items-center">${selectedExercise}</p>`;
+            exerciseDisplayHtml = `<p class="text-2xl font-extrabold text-red-400 min-h-[30px] flex items-center">${selectedExercise}</p>`;
         } else {
             const optionsHtml = availableExercises.map(ex =>
                 `<option value="${ex}" ${ex === selectedExercise ? 'selected' : ''}>${ex}</option>`
@@ -182,7 +182,7 @@ export function generateWorkout() {
                 <select 
                     id="exercise-select-${category}"
                     onchange="window.updateExerciseName('${category}', this.value)"
-                    class="w-full text-xl md:text-2xl font-extrabold text-blue-300 bg-[#161b22] border border-gray-600 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors cursor-pointer"
+                    class="w-full text-xl md:text-2xl font-extrabold text-red-400 bg-black border border-red-900/50 rounded-lg p-2 focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors cursor-pointer"
                 >
                     ${optionsHtml}
                 </select>
@@ -193,7 +193,7 @@ export function generateWorkout() {
         let protocolNote = '';
         if (currentWorkoutType === 'Power') {
             protocolNote = `
-                <p class="text-sm text-yellow-500 mb-2 font-mono">
+                <p class="text-sm text-red-400 mb-2 font-mono">
                     Target Effort: ${template.powerProtocols[0].exercise} (Set ${template.powerProtocols[0].totalSets} Protocol)
                 </p>
             `;
@@ -202,12 +202,12 @@ export function generateWorkout() {
 
         htmlContent += `
             <div class="
-                bg-[#161b22] p-6 rounded-2xl shadow-xl transition-transform duration-200 hover:shadow-blue-500/20
-                border border-gray-700 flex flex-col justify-between
+                bg-black p-6 rounded-2xl shadow-xl transition-transform duration-200 hover:shadow-red-500/20
+                border border-red-900/30 flex flex-col justify-between
             ">
                 <!-- Card Header (Category) -->
                 <div class="flex items-center mb-4">
-                    <div class="p-3 bg-blue-600 rounded-full mr-4">
+                    <div class="p-3 bg-red-700 rounded-full mr-4">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
                             <path d="${iconPath}" />
                         </svg>
@@ -223,7 +223,7 @@ export function generateWorkout() {
                 ${protocolNote}
 
                 <!-- Single Set Tracker -->
-                <div id="sets-container-${category}" class="pb-3 border-t border-gray-600 pt-3">
+                <div id="sets-container-${category}" class="pb-3 border-t border-red-900/30 pt-3">
                     ${renderSingleSetHtml(category, singleSet)}
                 </div>
             </div>
